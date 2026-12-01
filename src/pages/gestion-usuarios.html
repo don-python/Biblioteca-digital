@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gestión de usuarios de Biblioteca Digital INACAP">
+
+    <title>Gestión de Usuarios | Biblioteca Digital INACAP</title>
+
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/gestion-usuarios.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="container">
+
+            <img
+                src="/assets/inacap-seeklogo.png"
+                alt="Logo INACAP"
+                class="logo"
+            >
+
+            <nav>
+                <a href="/index.html">Inicio</a>
+                <a href="/src/pages/administrador.html">Panel administrador</a>
+
+                <button id="btnCerrarSesion" type="button">
+                    Cerrar sesión
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container gestion-container">
+
+        <!-- TÍTULO -->
+        <section class="gestion-header">
+
+            <div>
+                <span class="gestion-etiqueta">ADMINISTRACIÓN</span>
+
+                <h1>Gestión de usuarios</h1>
+
+                <p>
+                    Administra las cuentas, permisos y estados
+                    de los usuarios de la biblioteca.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="btnNuevoUsuario"
+                class="btn-nuevo"
+            >
+                + Crear usuario
+            </button>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="estadisticas-usuarios">
+
+            <article class="estadistica-card">
+                <span>Total de usuarios</span>
+                <strong id="totalUsuarios">0</strong>
+            </article>
+
+            <article class="estadistica-card">
+                <span>Estudiantes</span>
+                <strong id="totalEstudiantes">0</strong>
+            </article>
+
+            <article class="estadistica-card">
+                <span>Bibliotecarios</span>
+                <strong id="totalBibliotecarios">0</strong>
+            </article>
+
+            <article class="estadistica-card">
+                <span>Administradores</span>
+                <strong id="totalAdministradores">0</strong>
+            </article>
+
+        </section>
+
+        <!-- LISTADO DE USUARIOS -->
+        <section class="usuarios-panel">
+
+            <div class="usuarios-panel-header">
+
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>Consulta y administra las cuentas del sistema.</p>
+                </div>
+
+                <span id="contadorUsuarios" class="contador-usuarios">
+                    0 usuarios
+                </span>
+
+            </div>
+
+            <!-- BUSCADOR Y FILTROS -->
+            <div class="filtros-usuarios">
+
+                <input
+                    type="search"
+                    id="buscarUsuario"
+                    placeholder="Buscar por nombre, RUT o correo..."
+                >
+
+                <select id="filtroRol">
+                    <option value="">Todos los roles</option>
+                    <option value="estudiante">Estudiantes</option>
+                    <option value="bibliotecario">Bibliotecarios</option>
+                    <option value="admin">Administradores</option>
+                </select>
+
+                <select id="filtroEstado">
+                    <option value="">Todos los estados</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
+                </select>
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="tabla-contenedor">
+
+                <table class="tabla-usuarios">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>RUT</th>
+                            <th>Correo electrónico</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+
+                        <tr>
+                            <td colspan="6" class="tabla-mensaje">
+                                Los usuarios aparecerán aquí cuando se conecte Firebase.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FORMULARIO CREAR USUARIO -->
+        <section id="formularioUsuario" class="formulario-panel" hidden>
+
+            <div class="formulario-header">
+
+                <div>
+                    <h2>Crear nuevo usuario</h2>
+                    <p>Completa los datos de la nueva cuenta.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="btnCerrarFormulario"
+                    class="btn-cerrar"
+                    aria-label="Cerrar formulario"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="formCrearUsuario">
+
+                <div class="formulario-grid">
+
+                    <div class="campo">
+                        <label for="nombreUsuario">Nombre</label>
+                        <input
+                            type="text"
+                            id="nombreUsuario"
+                            required
+                            minlength="2"
+                            placeholder="Nombre"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidoUsuario">Apellido</label>
+                        <input
+                            type="text"
+                            id="apellidoUsuario"
+                            required
+                            minlength="2"
+                            placeholder="Apellido"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="rutUsuario">RUT</label>
+                        <input
+                            type="text"
+                            id="rutUsuario"
+                            required
+                            placeholder="12.345.678-9"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="correoUsuario">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="correoUsuario"
+                            required
+                            placeholder="correo@ejemplo.cl"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="passwordUsuario">Contraseña temporal</label>
+                        <input
+                            type="password"
+                            id="passwordUsuario"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Mínimo 8 caracteres"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="rolUsuario">Rol</label>
+                        <select id="rolUsuario" required>
+                            <option value="">Seleccionar rol</option>
+                            <option value="estudiante">Estudiante</option>
+                            <option value="bibliotecario">Bibliotecario</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="mensajeFormulario" class="mensaje-formulario" aria-live="polite"></p>
+
+                <div class="formulario-acciones">
+
+                    <button
+                        type="button"
+                        id="btnCancelarUsuario"
+                        class="btn-cancelar"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btnGuardarUsuario"
+                        class="btn-guardar"
+                    >
+                        Crear usuario
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- CIERRE DE SESIÓN -->
+    <script type="module">
+
+        import { auth } from "/src/js/firebase-config.js";
+        import { signOut } from "firebase/auth";
+        import { protegerPagina } from "/src/js/guards.js";
+
+        protegerPagina("admin");
+
+        document
+            .getElementById("btnCerrarSesion")
+            .addEventListener("click", async () => {
+
+                try {
+                    await signOut(auth);
+                    window.location.replace("/src/pages/login.html");
+
+                } catch (error) {
+                    console.error("Error al cerrar sesión:", error);
+                    alert("No se pudo cerrar la sesión.");
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>
