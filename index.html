@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,6 +14,10 @@
 </head>
 
 <body>
+
+  <!-- ========================================
+       ENCABEZADO Y NAVEGACIÓN
+  ========================================= -->
 
   <header class="header">
     <div class="container navbar">
@@ -32,7 +37,10 @@
         <a href="/src/pages/registro.html">Registrarse</a>
       </nav>
 
+      <!-- MENÚ DEL USUARIO -->
+
       <div class="user-menu">
+
         <button
           type="button"
           id="botonSesion"
@@ -43,21 +51,41 @@
           Iniciar sesión
         </button>
 
-        <div id="opcionesUsuario" class="user-dropdown" hidden>
-          <a id="enlaceMiPanel" href="#">Mi panel</a>
+        <div
+          id="opcionesUsuario"
+          class="user-dropdown"
+          hidden
+        >
 
-          <button type="button" id="botonCerrarSesion">
+          <a id="enlaceMiPanel" href="#">
+            Mi panel
+          </a>
+
+          <button
+            type="button"
+            id="botonCerrarSesion"
+          >
             Cerrar sesión
           </button>
+
         </div>
+
       </div>
 
     </div>
   </header>
 
+
+  <!-- ========================================
+       CONTENIDO PRINCIPAL
+  ========================================= -->
+
   <main>
 
+    <!-- PORTADA -->
+
     <section class="hero" id="inicio">
+
       <div class="container hero-content">
 
         <div class="hero-text">
@@ -77,35 +105,50 @@
           </p>
 
           <div class="hero-actions">
+
             <a href="#catalogo" class="btn-primary">
               Explorar catálogo
             </a>
 
-            <a href="/src/pages/login.html" class="btn-secondary">
+            <a
+              href="/src/pages/login.html"
+              class="btn-secondary"
+            >
               Acceder a mi cuenta
             </a>
+
           </div>
 
         </div>
 
         <div class="hero-visual">
+
           <div class="book-decoration">📚</div>
 
           <div class="floating-card">
+
             <span>✦</span>
+
             <div>
               <strong>Aprende sin límites</strong>
               <small>Tu biblioteca, siempre disponible</small>
             </div>
+
           </div>
+
         </div>
 
       </div>
+
     </section>
 
-    <!-- BÚSQUEDA DE LIBROS -->
+
+    <!-- ========================================
+         BÚSQUEDA DE CATÁLOGO
+    ========================================= -->
 
     <section class="search-section" id="catalogo">
+
       <div class="container">
 
         <div class="search-heading">
@@ -122,7 +165,12 @@
 
         </div>
 
-        <form class="search-box" id="search-form">
+        <form
+          class="search-box"
+          id="search-form"
+          action="#"
+          method="get"
+        >
 
           <span>⌕</span>
 
@@ -133,15 +181,24 @@
             autocomplete="off"
           >
 
-          <button type="submit" id="search-button">
+          <button
+            type="submit"
+            id="search-button"
+          >
             Buscar
           </button>
 
         </form>
 
-        <p id="search-message" class="search-message" aria-live="polite"></p>
+        <!-- MENSAJE DE BÚSQUEDA -->
 
-        <!-- AQUÍ APARECERÁN LOS RESULTADOS -->
+        <p
+          id="search-message"
+          class="search-message"
+          aria-live="polite"
+        ></p>
+
+        <!-- RESULTADOS DE BÚSQUEDA -->
 
         <div
           id="search-results"
@@ -150,52 +207,80 @@
         ></div>
 
       </div>
+
     </section>
 
+
+    <!-- ========================================
+         CARACTERÍSTICAS
+    ========================================= -->
+
     <section class="features" id="nosotros">
+
       <div class="container features-grid">
 
         <article class="feature-card">
+
           <span class="feature-icon">📖</span>
+
           <h3>Catálogo digital</h3>
+
           <p>
             Encuentra recursos bibliográficos para complementar tus estudios.
           </p>
+
         </article>
 
         <article class="feature-card">
+
           <span class="feature-icon">🔎</span>
+
           <h3>Búsqueda sencilla</h3>
+
           <p>
             Encuentra rápidamente el material que necesitas.
           </p>
+
         </article>
 
         <article class="feature-card">
+
           <span class="feature-icon">💻</span>
+
           <h3>Acceso centralizado</h3>
+
           <p>
             Gestiona tus consultas y actividades desde una sola plataforma.
           </p>
+
         </article>
 
       </div>
+
     </section>
 
   </main>
 
+
+  <!-- ========================================
+       PIE DE PÁGINA
+  ========================================= -->
+
   <footer class="footer">
+
     <div class="container">
+
       <p>
         Biblioteca Digital INACAP · Proyecto en desarrollo
       </p>
+
     </div>
+
   </footer>
 
-  <!-- SCRIPT GENERAL -->
+
   <script type="module" src="/src/js/main.js"></script>
 
-  <!-- SCRIPT DE BÚSQUEDA -->
   <script type="module" src="/src/js/busqueda-index.js"></script>
 
 </body>
