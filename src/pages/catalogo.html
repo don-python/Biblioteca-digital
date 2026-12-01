@@ -1,40 +1,108 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Explora el catálogo de libros de la Biblioteca Digital INACAP."
+    >
+
     <title>Catálogo de libros | Biblioteca Digital INACAP</title>
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/catalogo.css">
+
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/catalogo.css">
 
 </head>
+
 <body>
 
     <header class="header">
+
         <nav class="navbar">
-            <a href="../../index.html">
-                <img src="../../assets/inacap-seeklogo.png"
-                     alt="INACAP"
-                     class="logo">
+
+            <!-- Logo -->
+            <a href="/index.html" class="logo-link">
+
+                <img
+                    src="/assets/inacap-seeklogo.png"
+                    alt="INACAP"
+                    class="logo"
+                >
+
             </a>
 
+            <!-- Navegación -->
             <div class="nav-links">
-                <a href="/index.html">Inicio</a>
-                <a href="/src/pages/catalogo.html">Catálogo</a>
+
+                <a href="/index.html">
+                    Inicio
+                </a>
+
+                <a href="/src/pages/catalogo.html">
+                    Catálogo
+                </a>
+
             </div>
 
-            <a href="/src/pages/login.html" class="btn-login">
-                Iniciar sesión
-            </a>
-        </nav>
-    </header>
+            <!-- Menú de usuario -->
+            <div class="user-menu">
 
+                <button
+                    type="button"
+                    id="botonSesion"
+                    class="btn-login"
+                    aria-expanded="false"
+                    aria-controls="opcionesUsuario"
+                >
+                    Comprobando sesión...
+                </button>
+
+                <div
+                    id="opcionesUsuario"
+                    class="user-dropdown"
+                    hidden
+                >
+
+                    <a
+                        id="enlaceMiPanel"
+                        href="/index.html"
+                    >
+                        Mi panel
+                    </a>
+
+                    <button
+                        type="button"
+                        id="botonCerrarSesion"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
     <main class="catalogo-container">
 
+        <!-- Presentación -->
         <section class="catalogo-header">
-            <h1>Catálogo de libros</h1>
-            <p>Explora los libros disponibles en nuestra biblioteca.</p>
+
+            <h1>
+                Catálogo de libros
+            </h1>
+
+            <p>
+                Explora los libros disponibles en nuestra biblioteca.
+                Encuentra material académico para complementar tu aprendizaje.
+            </p>
+
         </section>
 
         <section class="catalogo-filtros">
@@ -43,25 +111,41 @@
                 type="search"
                 id="buscarLibro"
                 placeholder="Buscar por título, autor o ISBN..."
+                autocomplete="off"
+                aria-label="Buscar libros"
             >
 
-            <select id="filtroCategoria">
-                <option value="">Todas las categorías</option>
+            <select
+                id="filtroCategoria"
+                aria-label="Filtrar por categoría"
+            >
+
+                <option value="">
+                    Todas las categorías
+                </option>
+
             </select>
 
         </section>
 
         <section class="catalogo-resultados">
-            <p id="contadorLibros">Cargando libros...</p>
 
-            <div id="listaLibros" class="libros-grid">
-                <!-- Los libros se cargarán desde Firestore -->
+            <p id="contadorLibros">
+                Cargando libros...
+            </p>
+
+            <div
+                id="listaLibros"
+                class="libros-grid"
+            >
             </div>
+
         </section>
 
     </main>
-
+    <script type="module" src="/src/js/main.js"></script>
     <script type="module" src="/src/js/libros.js"></script>
 
 </body>
+
 </html>
