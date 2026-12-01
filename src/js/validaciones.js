@@ -1,9 +1,3 @@
-// ========================================
-// VALIDACIONES DE REGISTRO
-// Biblioteca Digital INACAP
-// ========================================
-
-// Validar nombre y apellido
 export function validarNombre(nombre) {
     if (typeof nombre !== "string") return false;
 
@@ -13,22 +7,21 @@ export function validarNombre(nombre) {
         /^[\p{L}\s'-]+$/u.test(valor);
 }
 
-// Limpiar RUT: elimina puntos, guiones y espacios
-export function limpiarRut(rut) {
-    if (typeof rut !== "string") return "";
 
-    return rut
+export function limpiarRut(rut) {
+    return String(rut)
         .replace(/\./g, "")
         .replace(/-/g, "")
         .replace(/\s/g, "")
         .toUpperCase();
 }
 
-// Validar RUT chileno y dígito verificador
+
 export function validarRut(rut) {
     const rutLimpio = limpiarRut(rut);
 
-    if (!/^\d{7,8}[0-9K]$/.test(rutLimpio)) {
+    // Aceptar cuerpos de RUT entre 1 y 8 dígitos
+    if (!/^\d{1,8}[0-9K]$/.test(rutLimpio)) {
         return false;
     }
 
@@ -43,19 +36,19 @@ export function validarRut(rut) {
         multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
     }
 
-    const resultado = 11 - (suma % 11);
+    const resto = 11 - (suma % 11);
 
     let digitoCalculado;
 
-    if (resultado === 11) {
+    if (resto === 11) {
         digitoCalculado = "0";
-    } else if (resultado === 10) {
+    } else if (resto === 10) {
         digitoCalculado = "K";
     } else {
-        digitoCalculado = String(resultado);
+        digitoCalculado = String(resto);
     }
 
-    return digitoCalculado === digitoIngresado;
+    return digitoIngresado === digitoCalculado;
 }
 
 // Validar correo institucional INACAP

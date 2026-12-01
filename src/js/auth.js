@@ -51,8 +51,12 @@ export async function registrarUsuario({
 
     // Validar RUT
     if (!validarRut(rutLimpio)) {
-        throw new Error("El RUT ingresado no es válido.");
-    }
+    throw new Error("El RUT ingresado no es válido.");
+}
+
+if (!validarRut(rutLimpio)) {
+    throw new Error("El RUT ingresado no es válido.");
+}
 
     // Validar correo institucional
     if (!validarCorreoInstitucional(correoLimpio)) {
