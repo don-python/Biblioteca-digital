@@ -456,3 +456,61 @@ main {
         font-size: 27px;
     }
 }
+/* ========================================
+   MENÚ DESPLEGABLE DEL USUARIO
+======================================== */
+
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-login {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 190px;
+    padding: 8px;
+    background-color: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.user-dropdown[hidden] {
+    display: none !important;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--negro);
+    text-align: left;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+    background-color: var(--gris-claro);
+    color: var(--rojo-inacap);
+}
+
+.user-dropdown button {
+    color: var(--rojo-inacap);
+}

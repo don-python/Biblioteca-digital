@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de libros | Biblioteca Digital INACAP</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/catalogo.css">
+
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="../../index.html">
+                <img src="../../assets/inacap-seeklogo.png"
+                     alt="INACAP"
+                     class="logo">
+            </a>
+
+            <div class="nav-links">
+                <a href="/index.html">Inicio</a>
+                <a href="/src/pages/catalogo.html">Catálogo</a>
+            </div>
+
+            <a href="/src/pages/login.html" class="btn-login">
+                Iniciar sesión
+            </a>
+        </nav>
+    </header>
+
+    <main class="catalogo-container">
+
+        <section class="catalogo-header">
+            <h1>Catálogo de libros</h1>
+            <p>Explora los libros disponibles en nuestra biblioteca.</p>
+        </section>
+
+        <section class="catalogo-filtros">
+
+            <input
+                type="search"
+                id="buscarLibro"
+                placeholder="Buscar por título, autor o ISBN..."
+            >
+
+            <select id="filtroCategoria">
+                <option value="">Todas las categorías</option>
+            </select>
+
+        </section>
+
+        <section class="catalogo-resultados">
+            <p id="contadorLibros">Cargando libros...</p>
+
+            <div id="listaLibros" class="libros-grid">
+                <!-- Los libros se cargarán desde Firestore -->
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="/src/js/libros.js"></script>
+
+</body>
+</html>

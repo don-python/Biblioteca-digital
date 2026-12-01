@@ -1,0 +1,318 @@
+
+/* ========================================
+   BIBLIOTECA DIGITAL INACAP
+   ESTILOS DEL CATÁLOGO DE LIBROS
+======================================== */
+
+:root {
+    --catalogo-rojo: #e30613;
+    --catalogo-rojo-hover: #bd0010;
+    --catalogo-fondo: #f4f5f7;
+    --catalogo-blanco: #ffffff;
+    --catalogo-texto: #252525;
+    --catalogo-secundario: #686868;
+    --catalogo-borde: #e2e2e2;
+    --catalogo-verde: #198754;
+    --catalogo-sombra: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* ========================================
+   ESTRUCTURA GENERAL
+======================================== */
+
+body {
+    background-color: var(--catalogo-fondo);
+    color: var(--catalogo-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   CONTENEDOR DEL CATÁLOGO
+======================================== */
+
+.catalogo-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+/* ========================================
+   ENCABEZADO DEL CATÁLOGO
+======================================== */
+
+.catalogo-header {
+    background: linear-gradient(120deg, #e30613, #a9000b);
+    color: var(--catalogo-blanco);
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: var(--catalogo-sombra);
+}
+
+.catalogo-header h1 {
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.catalogo-header p {
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* ========================================
+   BUSCADOR Y FILTROS
+======================================== */
+
+.catalogo-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 22px;
+    background-color: var(--catalogo-blanco);
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 10px;
+    box-shadow: var(--catalogo-sombra);
+}
+
+.catalogo-filtros input,
+.catalogo-filtros select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--catalogo-texto);
+    background-color: var(--catalogo-blanco);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.catalogo-filtros input:focus,
+.catalogo-filtros select:focus {
+    border-color: var(--catalogo-rojo);
+    box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.1);
+}
+
+/* ========================================
+   RESULTADOS Y CONTADOR
+======================================== */
+
+.catalogo-resultados {
+    margin-top: 20px;
+}
+
+#contadorLibros {
+    color: var(--catalogo-secundario);
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ========================================
+   CUADRÍCULA DE LIBROS
+======================================== */
+
+.libros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* ========================================
+   TARJETA DE LIBRO
+======================================== */
+
+.libro-card {
+    background-color: var(--catalogo-blanco);
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--catalogo-sombra);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.libro-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* ========================================
+   PORTADA DEL LIBRO
+======================================== */
+
+.libro-portada {
+    width: 100%;
+    height: 250px;
+    background-color: #eeeeee;
+    object-fit: contain;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   INFORMACIÓN DEL LIBRO
+======================================== */
+
+.libro-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.libro-info h3 {
+    color: var(--catalogo-texto);
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.libro-info p {
+    color: var(--catalogo-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+/* ========================================
+   CATEGORÍA
+======================================== */
+
+.libro-categoria {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #fce8e9;
+    color: var(--catalogo-rojo);
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* ========================================
+   DISPONIBILIDAD
+======================================== */
+
+.libro-estado {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #e5f5eb;
+    color: var(--catalogo-verde);
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.libro-estado.no-disponible {
+    background-color: #fde8e8;
+    color: var(--catalogo-rojo);
+}
+
+/* ========================================
+   MENSAJES
+======================================== */
+
+.mensaje-vacio,
+.mensaje-error {
+    grid-column: 1 / -1;
+    background-color: var(--catalogo-blanco);
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    color: var(--catalogo-secundario);
+    font-size: 15px;
+}
+
+.mensaje-error {
+    color: var(--catalogo-rojo);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+    .libros-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .libros-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogo-filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .catalogo-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .catalogo-header {
+        padding: 25px;
+    }
+
+    .catalogo-header h1 {
+        font-size: 24px;
+    }
+
+    .libros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .libro-portada {
+        height: 280px;
+    }
+}
+
+/* ========================================
+   CORRECCIÓN DEL LOGO EN LA NAVBAR
+======================================== */
+
+.header .logo {
+    display: block;
+    width: 150px;
+    height: 55px;
+    max-width: 150px;
+    max-height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Mantener la navbar ordenada */
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .header .logo {
+        width: 120px;
+        height: 45px;
+    }
+}

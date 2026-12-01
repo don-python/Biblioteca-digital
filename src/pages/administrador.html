@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Panel de administración de Biblioteca Digital INACAP">
+
+    <title>Panel de Administración | Biblioteca Digital INACAP</title>
+
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/administrador.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="container">
+
+            <img
+                src="/assets/inacap-seeklogo.png"
+                alt="Logo INACAP"
+                class="logo"
+            >
+
+            <nav>
+                <a href="/index.html">Inicio</a>
+
+                <a href="/src/pages/catalogo.html">Catálogo</a>
+
+                <button id="btnCerrarSesion" type="button">
+                    Cerrar sesión
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+
+        <section class="bienvenida">
+
+            <h1>Panel de administración</h1>
+
+            <p>
+                Bienvenido al sistema de gestión de
+                Biblioteca Digital INACAP.
+            </p>
+
+        </section>
+
+
+        <!-- OPCIONES DE ADMINISTRACIÓN -->
+        <section class="panel-admin">
+
+            <article class="tarjeta-admin">
+
+                <h2>Gestión de libros</h2>
+
+                <p>
+                    Administra el catálogo de libros
+                    de la biblioteca.
+                </p>
+
+                <a href="/src/pages/catalogo.html">
+                    Ver catálogo
+                </a>
+
+            </article>
+
+
+            <article class="tarjeta-admin">
+
+                <h2>Cargar libros iniciales</h2>
+
+                <p>
+                    Incorpora los libros iniciales
+                    a la base de datos de Firebase.
+                </p>
+
+                <a href="/src/pages/cargar-libros.html">
+                    Cargar libros
+                </a>
+
+            </article>
+
+
+            <article class="tarjeta-admin">
+
+                <h2>Gestión de usuarios</h2>
+
+                <p>
+                    Administra las cuentas y los roles
+                    de los usuarios del sistema.
+                </p>
+
+                <span>Próximamente</span>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- PROTECCIÓN Y CIERRE DE SESIÓN -->
+    <script type="module">
+
+        import { auth } from "/src/js/firebase-config.js";
+
+        import { signOut } from "firebase/auth";
+
+        import { protegerPagina } from "/src/js/guards.js";
+
+
+        // Proteger el panel: solamente administradores
+        protegerPagina("admin");
+
+
+        // Cerrar sesión
+        document
+            .getElementById("btnCerrarSesion")
+            .addEventListener("click", async () => {
+
+                try {
+
+                    await signOut(auth);
+
+                    window.location.replace(
+                        "/src/pages/login.html"
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "Error al cerrar sesión:",
+                        error
+                    );
+
+                    alert("No se pudo cerrar la sesión.");
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

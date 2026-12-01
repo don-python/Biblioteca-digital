@@ -8,38 +8,94 @@
   <meta name="description" content="Biblioteca Digital INACAP">
 
   <title>Biblioteca Digital INACAP</title>
+
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="stylesheet" href="/src/css/styles.css">
 </head>
 
 <body>
 
+  <!-- ========================================
+       ENCABEZADO Y NAVEGACIÓN
+  ========================================= -->
+
   <header class="header">
     <div class="container navbar">
 
-    <a href="index.html" class="logo">
-        <img src="/assets/inacap-seeklogo.png" alt="Logo INACAP" class="logo-inacap">
-    </a>
+      <a href="/index.html" class="logo">
+        <img
+          src="/assets/inacap-seeklogo.png"
+          alt="Logo INACAP"
+          class="logo-inacap"
+        >
+      </a>
 
       <nav class="nav-links">
-        <a href="#index.html">Inicio</a>
+        <a href="#inicio">Inicio</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#nosotros">Nosotros</a>
         <a href="/src/pages/registro.html">Registrarse</a>
       </nav>
 
-      <a href="/src/pages/login.html" class="btn-login">Iniciar sesión</a>
+      <!-- MENÚ DEL USUARIO -->
+
+      <div class="user-menu">
+
+        <button
+          type="button"
+          id="botonSesion"
+          class="btn-login"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Iniciar sesión
+        </button>
+
+        <div
+          id="opcionesUsuario"
+          class="user-dropdown"
+          hidden
+        >
+
+          <a
+            id="enlaceMiPanel"
+            href="#"
+          >
+            Mi panel
+          </a>
+
+          <button
+            type="button"
+            id="botonCerrarSesion"
+          >
+            Cerrar sesión
+          </button>
+
+        </div>
+
+      </div>
 
     </div>
   </header>
 
+
+  <!-- ========================================
+       CONTENIDO PRINCIPAL
+  ========================================= -->
+
   <main>
 
+    <!-- PORTADA -->
+
     <section class="hero" id="inicio">
+
       <div class="container hero-content">
 
         <div class="hero-text">
-          <span class="eyebrow">BIBLIOTECA DIGITAL INACAP</span>
+
+          <span class="eyebrow">
+            BIBLIOTECA DIGITAL INACAP
+          </span>
 
           <h1>
             El conocimiento
@@ -52,85 +108,156 @@
           </p>
 
           <div class="hero-actions">
+
             <a href="#catalogo" class="btn-primary">
               Explorar catálogo
             </a>
 
-            <a href="#" class="btn-secondary">
+            <a
+              href="/src/pages/login.html"
+              class="btn-secondary"
+            >
               Acceder a mi cuenta
             </a>
+
           </div>
+
         </div>
 
         <div class="hero-visual">
+
           <div class="book-decoration">📚</div>
+
           <div class="floating-card">
+
             <span>✦</span>
+
             <div>
               <strong>Aprende sin límites</strong>
               <small>Tu biblioteca, siempre disponible</small>
             </div>
+
           </div>
+
         </div>
 
       </div>
+
     </section>
 
+
+    <!-- ========================================
+         BÚSQUEDA DE CATÁLOGO
+    ========================================= -->
+
     <section class="search-section" id="catalogo">
+
       <div class="container">
 
         <div class="search-heading">
-          <span class="eyebrow">DESCUBRE NUEVOS RECURSOS</span>
+
+          <span class="eyebrow">
+            DESCUBRE NUEVOS RECURSOS
+          </span>
+
           <h2>¿Qué quieres aprender hoy?</h2>
-          <p>Busca libros, autores y material bibliográfico.</p>
+
+          <p>
+            Busca libros, autores y material bibliográfico.
+          </p>
+
         </div>
 
         <form class="search-box" id="search-form">
+
           <span>⌕</span>
+
           <input
             type="search"
             id="search-input"
             placeholder="Escribe un título, autor o palabra clave..."
           >
-          <button type="submit">Buscar</button>
+
+          <button type="submit">
+            Buscar
+          </button>
+
         </form>
 
         <p id="search-message" class="search-message"></p>
 
       </div>
+
     </section>
 
+
+    <!-- ========================================
+         CARACTERÍSTICAS
+    ========================================= -->
+
     <section class="features" id="nosotros">
+
       <div class="container features-grid">
 
         <article class="feature-card">
+
           <span class="feature-icon">📖</span>
+
           <h3>Catálogo digital</h3>
-          <p>Encuentra recursos bibliográficos para complementar tus estudios.</p>
+
+          <p>
+            Encuentra recursos bibliográficos para complementar tus estudios.
+          </p>
+
         </article>
 
         <article class="feature-card">
+
           <span class="feature-icon">🔎</span>
+
           <h3>Búsqueda sencilla</h3>
-          <p>Encuentra rápidamente el material que necesitas.</p>
+
+          <p>
+            Encuentra rápidamente el material que necesitas.
+          </p>
+
         </article>
 
         <article class="feature-card">
+
           <span class="feature-icon">💻</span>
+
           <h3>Acceso centralizado</h3>
-          <p>Gestiona tus consultas y actividades desde una sola plataforma.</p>
+
+          <p>
+            Gestiona tus consultas y actividades desde una sola plataforma.
+          </p>
+
         </article>
 
       </div>
+
     </section>
 
   </main>
 
+
+  <!-- ========================================
+       PIE DE PÁGINA
+  ========================================= -->
+
   <footer class="footer">
+
     <div class="container">
-      <p>Biblioteca Digital INACAP · Proyecto en desarrollo</p>
+
+      <p>
+        Biblioteca Digital INACAP · Proyecto en desarrollo
+      </p>
+
     </div>
+
   </footer>
+
 
   <script type="module" src="/src/js/main.js"></script>
 

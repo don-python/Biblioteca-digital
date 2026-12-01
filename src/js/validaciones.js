@@ -8,19 +8,18 @@ export function validarNombre(nombre) {
 }
 
 
+
 export function limpiarRut(rut) {
-    return String(rut)
-        .replace(/\./g, "")
-        .replace(/-/g, "")
-        .replace(/\s/g, "")
+    return String(rut ?? "")
+        .replace(/[.\-\s]/g, "")
         .toUpperCase();
 }
-
 
 export function validarRut(rut) {
     const rutLimpio = limpiarRut(rut);
 
-    // Aceptar cuerpos de RUT entre 1 y 8 dígitos
+    // El cuerpo debe tener entre 1 y 8 dígitos
+    // El último carácter corresponde al dígito verificador
     if (!/^\d{1,8}[0-9K]$/.test(rutLimpio)) {
         return false;
     }
@@ -29,41 +28,29 @@ export function validarRut(rut) {
     const digitoIngresado = rutLimpio.slice(-1);
 
     let suma = 0;
-    let multiplicador = 2;
+    let factor = 2;
 
     for (let i = cuerpo.length - 1; i >= 0; i--) {
-        suma += Number(cuerpo[i]) * multiplicador;
-        multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
+        suma += Number(cuerpo[i]) * factor;
+        factor = factor === 7 ? 2 : factor + 1;
     }
 
-    const resto = 11 - (suma % 11);
+    const resultado = 11 - (suma % 11);
 
-    let digitoCalculado;
-
-    if (resto === 11) {
-        digitoCalculado = "0";
-    } else if (resto === 10) {
-        digitoCalculado = "K";
-    } else {
-        digitoCalculado = String(resto);
-    }
+    const digitoCalculado =
+        resultado === 11 ? "0" :
+        resultado === 10 ? "K" :
+        String(resultado);
 
     return digitoIngresado === digitoCalculado;
 }
 
-// Validar correo institucional INACAP
 export function validarCorreoInstitucional(email) {
     if (typeof email !== "string") return false;
 
     const correo = email.trim().toLowerCase();
 
-    const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-    if (!formatoValido) return false;
-
-    const dominio = correo.split("@")[1];
-
-    return dominio === "inacap.cl";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
 }
 
 // Validar contraseña segura

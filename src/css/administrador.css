@@ -1,0 +1,232 @@
+
+/* ========================================
+   BIBLIOTECA DIGITAL INACAP
+   ESTILOS DEL PANEL DE ADMINISTRACIÓN
+======================================== */
+
+/* VARIABLES */
+:root {
+    --admin-rojo: #e30613;
+    --admin-rojo-hover: #bd0010;
+    --admin-fondo: #f4f5f7;
+    --admin-blanco: #ffffff;
+    --admin-texto: #252525;
+    --admin-secundario: #686868;
+    --admin-borde: #e2e2e2;
+    --admin-sombra: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* ========================================
+   ESTRUCTURA GENERAL
+======================================== */
+
+body {
+    background-color: var(--admin-fondo);
+    color: var(--admin-texto);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.header {
+    background-color: var(--admin-blanco);
+    box-shadow: var(--admin-sombra);
+    padding: 15px 0;
+}
+
+.header .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header .logo {
+    width: 150px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header nav a {
+    color: var(--admin-texto);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.header nav a:hover {
+    color: var(--admin-rojo);
+}
+
+#btnCerrarSesion {
+    background-color: var(--admin-rojo);
+    color: var(--admin-blanco);
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#btnCerrarSesion:hover {
+    background-color: var(--admin-rojo-hover);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+main.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+/* ========================================
+   BIENVENIDA
+======================================== */
+
+.bienvenida {
+    background: linear-gradient(120deg, #e30613, #a9000b);
+    color: var(--admin-blanco);
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: var(--admin-sombra);
+}
+
+.bienvenida h1 {
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.bienvenida p {
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* ========================================
+   TARJETAS DE ADMINISTRACIÓN
+======================================== */
+
+.panel-admin {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-admin {
+    background-color: var(--admin-blanco);
+    border: 1px solid var(--admin-borde);
+    border-radius: 10px;
+    padding: 28px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: var(--admin-sombra);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-admin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.11);
+}
+
+.tarjeta-admin h2 {
+    color: var(--admin-texto);
+    font-size: 20px;
+    margin: 0 0 15px;
+}
+
+.tarjeta-admin p {
+    color: var(--admin-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+    flex-grow: 1;
+}
+
+.tarjeta-admin a {
+    display: inline-block;
+    background-color: var(--admin-rojo);
+    color: var(--admin-blanco);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.tarjeta-admin a:hover {
+    background-color: var(--admin-rojo-hover);
+}
+
+.tarjeta-admin span {
+    display: inline-block;
+    color: var(--admin-secundario);
+    background-color: #eeeeee;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+    .panel-admin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main.container {
+        margin: 25px auto;
+    }
+
+    .bienvenida {
+        padding: 25px;
+    }
+
+    .bienvenida h1 {
+        font-size: 24px;
+    }
+
+    .panel-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-admin {
+        padding: 22px;
+    }
+}
