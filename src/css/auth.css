@@ -1,0 +1,249 @@
+
+/* ========================================
+   AUTENTICACIÓN
+   Biblioteca Digital INACAP
+======================================== */
+
+/* Contenedor principal */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #f4f5f7;
+}
+
+/* Tarjeta de autenticación */
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Encabezado */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.auth-logo img {
+    width: 100px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-header h1 {
+    color: #222220;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    color: #6b6b6b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Formulario */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #222220;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #E30513;
+    box-shadow: 0 0 0 3px rgba(227, 5, 19, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #a0a0a0;
+}
+
+.form-group small {
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Mostrar y ocultar contraseña */
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-container input {
+    padding-right: 85px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #E30513;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #BD0410;
+}
+
+/* Opciones de autenticación */
+
+.auth-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+}
+
+.auth-options a,
+.auth-footer a {
+    color: #E30513;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-options a:hover,
+.auth-footer a:hover {
+    color: #BD0410;
+    text-decoration: underline;
+}
+
+/* Mensajes */
+
+.auth-message {
+    display: none;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-message.error {
+    display: block;
+    color: #a50000;
+    background: #fdeaea;
+    border: 1px solid #f5c5c5;
+}
+
+.auth-message.success {
+    display: block;
+    color: #176b35;
+    background: #e8f5ec;
+    border: 1px solid #b9e2c5;
+}
+
+/* Botón principal */
+
+.btn-auth {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #E30513;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-auth:hover {
+    background: #BD0410;
+}
+
+.btn-auth:active {
+    transform: scale(0.99);
+}
+
+.btn-auth:disabled {
+    background: #999999;
+    cursor: not-allowed;
+}
+
+/* Pie de tarjeta */
+
+.auth-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+    text-align: center;
+}
+
+.auth-footer p {
+    color: #555555;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.back-home {
+    display: inline-block;
+    color: #666666 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 20px 12px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 22px;
+    }
+
+}
