@@ -57,10 +57,7 @@
           hidden
         >
 
-          <a
-            id="enlaceMiPanel"
-            href="#"
-          >
+          <a id="enlaceMiPanel" href="#">
             Mi panel
           </a>
 
@@ -168,7 +165,12 @@
 
         </div>
 
-        <form class="search-box" id="search-form">
+        <form
+          class="search-box"
+          id="search-form"
+          action="#"
+          method="get"
+        >
 
           <span>⌕</span>
 
@@ -176,15 +178,33 @@
             type="search"
             id="search-input"
             placeholder="Escribe un título, autor o palabra clave..."
+            autocomplete="off"
           >
 
-          <button type="submit">
+          <button
+            type="submit"
+            id="search-button"
+          >
             Buscar
           </button>
 
         </form>
 
-        <p id="search-message" class="search-message"></p>
+        <!-- MENSAJE DE BÚSQUEDA -->
+
+        <p
+          id="search-message"
+          class="search-message"
+          aria-live="polite"
+        ></p>
+
+        <!-- RESULTADOS DE BÚSQUEDA -->
+
+        <div
+          id="search-results"
+          class="search-results"
+          aria-live="polite"
+        ></div>
 
       </div>
 
@@ -260,6 +280,8 @@
 
 
   <script type="module" src="/src/js/main.js"></script>
+
+  <script type="module" src="/src/js/busqueda-index.js"></script>
 
 </body>
 </html>
